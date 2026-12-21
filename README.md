@@ -73,8 +73,14 @@ a wrongly sized file behind.
 
 **Screenshots.**
 
+    DB="$(xcrun simctl get_app_container booted boxa.dev.gymnotes.app.dev data)/Documents/SQLite/gym-notes.db"
+    python3 tools/seed-demo.py --db "$DB" --user <demo account email>
     ./tools/capture-screenshots.sh
 
-Requires a booted iOS simulator running the Plateau dev build. See the script
-header for the full procedure. Replacements must stay 603×1307 or the
-`width`/`height` attributes in `index.html` have to change with them.
+Requires a booted iOS simulator running the Plateau dev build, signed in to a
+demo account with Pro (the analytics shot is Pro-only). `seed-demo.py` gives
+that account ten weeks of an Upper/Lower split ending yesterday, so Freshness,
+streaks and "days ago" labels look current. Re-run it before every capture
+session. See the script header for the full procedure. Captures from an
+iPhone 14 Plus come out at 603×1305; a different device changes the height,
+and the `width`/`height` attributes in `index.html` must change with it.
